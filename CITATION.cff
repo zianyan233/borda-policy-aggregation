@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this preprint, its formalization, or the verification scripts, please cite this work."
+type: software
+title: "The Complexity of Borda Policy Aggregation"
+authors:
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "The Complexity of Borda Policy Aggregation"
+  authors:
+    - family-names: "Wang"
+      given-names: "Yuanhongde"
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  notes: "Independent preprint with Lean 4 proofs and exact verification scripts."

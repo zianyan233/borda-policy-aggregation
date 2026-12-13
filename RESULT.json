@@ -1,0 +1,24 @@
+{
+  "status": "SOLVED",
+  "headline": "Exact Borda policy aggregation is NP-hard, even for average reward and two actions",
+  "scope": "The Borda count optimization question in Policy Aggregation, NeurIPS 2024, §6, footnote 5. Ordinary bit complexity. No general NP-membership or exact-volume-oracle hardness claim.",
+  "source": "https://proceedings.neurips.cc/paper_files/paper/2024/file/7e670825a578392891ad40e93931b1e3-Paper-Conference.pdf#page=8",
+  "theorems": [
+    "For every nonempty simple graph with m edges and maximum cut M, the optimum including stochastic policies is 7m/3 + M/2.",
+    "Every optimizer is deterministic on private states and nonisolated vertices.",
+    "The threshold problem on this graph-encoded family is NP-complete.",
+    "No deterministic PTAS returning explicit rational policies exists unless P=NP."
+  ],
+  "lean_files": [
+    "lean/Rank.lean",
+    "lean/Cut.lean",
+    "lean/Threshold.lean",
+    "lean/Occupancy.lean",
+    "lean/Probes.lean"
+  ],
+  "lean_scope": "BordaCut.Network.rows_threshold and supporting algebraic reduction, from common row mass and explicit ranks. No formal claim for volume, state balance law, bit complexity or external hardness results.",
+  "verify_cmd": "(cd lean && lake exe cache get) && bash verification/replay.sh",
+  "exact_cmd": "bash verification/replay.sh --python",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axiom_reports": 31
+}

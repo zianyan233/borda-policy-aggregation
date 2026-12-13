@@ -1,0 +1,199 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}\usepackage{lmodern}
+\else
+  \usepackage{unicode-math}
+\fi
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{RGB}{19,70,96}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={The Complexity of Borda Policy Aggregation},
+  pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\cut}{\operatorname{cut}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.10}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The Complexity of Borda Policy Aggregation\par}
+\vspace{8pt}
+{\large Yuanhongde Wang}\quad\href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}
+\end{center}
+\begin{abstract}
+The Borda policy aggregation rule maximizes the sum of the agents' percentile ranks, computed under uniform volume on the state-action occupancy polytope. Alamdari, Ebadian and Procaccia asked how hard it is to find a maximizing policy. We prove NP-hardness for average reward with two actions, uniform transitions and distinct binary reward tables. Each agent's rank is a linear or piecewise-cubic function on the attainable return interval. For a graph with $m$ edges and maximum cut size $M$, the optimal total rank in our construction is exactly $7m/3+M/2$, even over stochastic policies. Every optimum is deterministic if the graph has no isolated vertices. The reduction also rules out a deterministic polynomial-time approximation scheme returning explicit rational policies unless $\PP=\NP$.
+\end{abstract}
+
+\section{Problem and result}
+
+Consider a finite Markov decision process with several agents. An agent $i$ has a reward table $R_i$ indexed by states and actions. A policy $\pi$ specifies an action distribution at each state. Let $d_\pi$ denote its long-run average state-action occupancy and let $J_i(\pi)=\langle d_\pi,R_i\rangle$ be the expected average return. On the occupancy polytope $\mathcal O$ define
+\begin{equation}\label{eq:borda}
+  F_i(t)=\frac{\vol\{d\in\mathcal O:\langle d,R_i\rangle\le t\}}{\vol(\mathcal O)},
+  \qquad B(\pi)=\sum_i F_i(J_i(\pi)).
+\end{equation}
+Volume is taken in the affine hull. Each term is the probability that a uniformly sampled occupancy gives the agent no higher a return than the proposed policy. The Borda rule chooses a maximizer of~$B$.
+
+Alamdari, Ebadian and Procaccia \cite[\S6, p.~8, footnote~5]{aep} leave the complexity of this optimization problem open and conjecture NP-hardness. Their hardness results for plurality and high-threshold approval do not establish hardness for the sum in~\eqref{eq:borda}. Nor does hardness for general sigmoidal objectives settle the question: the objective functions here must be induced by the very same feasible polytope on which they are optimized.
+
+\begin{theorem}\label{thm:main}
+Finding a Borda-maximizing policy is NP-hard for average reward, even with two actions, uniform action-independent transitions, and pairwise distinct binary reward tables having at most three nonzero entries each. The rank of every agent is exactly evaluable in polynomial time at rational policies. Unless $\PP=\NP$, there is no deterministic polynomial-time approximation scheme returning rational policies for this family.
+\end{theorem}
+
+The proof uses two features. Each oriented edge has a private state. A guard penalizes any increase in the probability of action $1$ there more than the corresponding edge agent can gain. Once these coordinates are fixed, the score on each undirected edge lies below a function affine in each of its two arguments separately. Its values at the four corners encode whether the edge is cut.
+
+\section{Uniform occupancies and the reward tables}
+
+Let $G=(V,E)$ be an unweighted simple graph with $m=|E|\ge1$. For every edge use both orientations, writing $\vec E$ for the resulting set of ordered pairs. Take the disjoint union of $V$ and $\vec E$ as the state set. There are $s=|V|+2m$ states. From any state, taking either action $0$ or $1$ leads to the uniform distribution on all $s$ states. This is the transition construction of \cite[Appendix~B]{aep}.
+
+Let $x_i$ denote the probability of action $1$ at vertex state $i$, and let $z_{uv}$ be that probability at private state $(u,v)\in\vec E$. Every coordinate is chosen independently in $[0,1]$ in the sense that the feasible set is a Cartesian product; a policy itself need not be sampled at random. Write $w$ for the vector of these $s$ coordinates.
+
+\begin{lemma}\label{lem:cube}
+The occupancy polytope is the image of $[0,1]^s$ under the affine map
+\[
+    d(i,0)=\frac{1-w_i}{s},\qquad d(i,1)=\frac{w_i}{s}.
+\]
+Uniform intrinsic volume on the polytope corresponds to uniform product measure on the cube.
+\end{lemma}
+\begin{proof}
+After one transition the state is uniform at every time. This gives the displayed average occupancies, regardless of the initial distribution. Conversely, the balance equation at each state has right side $\sum_{j,a}d(j,a)/s=1/s$ for any feasible normalized occupancy. Thus both entries in a row are nonnegative with sum $1/s$, and $w_i=s\,d(i,1)$ defines a policy realizing the table. The linear part of the affine map has orthogonal columns, each of length $\sqrt{2}/s$. Its constant volume multiplier cancels in the ratio in~\eqref{eq:borda}.
+\end{proof}
+
+For each $(u,v)\in\vec E$ give the following two agents reward one at the indicated state-action entries and zero everywhere else. For legibility the returns in the last column are multiplied by $s$. Since this scaling is applied to both arguments of the comparison in~\eqref{eq:borda}, it does not change a rank.
+\[
+\begin{array}{l|l|l}
+ \text{agent}&\text{rewarded entries}&\text{scaled return}\\ \hline
+ \text{edge agent}&(u,1),\ (v,0),\ ((u,v),1)&1+x_u-x_v+z_{uv}\\
+ \text{guard}&((u,v),0)&1-z_{uv}
+\end{array}
+\]
+There are $4m$ agents. Their reward tables are distinct, as are the induced weak orders: changing only $z_{uv}$ moves its two agents in opposite directions and leaves all other agents indifferent. Binarity refers to the input tables. Normalizing each return to have range $[0,1]$ as in \cite[\S4]{aep} would multiply the edge rewards by $s/3$ and the guard rewards by $s$, leaving the ranks unchanged.
+
+The guard's rank is $1-z_{uv}$. For the edge agent the three relevant states are distinct. By Lemma~\ref{lem:cube}, the reference return after scaling is a sum of three independent uniforms on $[0,1]$, since complementing one coordinate preserves its uniform law. Independence \emph{between} agents is not required. Both kinds of return distributions are atomless.
+
+\section{The edge bound}
+
+Write $r_+=\max\{r,0\}$. The CDF of the reference sum of three uniforms is
+\begin{equation}\label{eq:cdf}
+ H(r)=\frac{r_+^3-3(r-1)_+^3+3(r-2)_+^3-(r-3)_+^3}{6}.
+\end{equation}
+Indeed, in the nonnegative orthant the region with coordinate sum at most $r$ has volume $r_+^3/6$, by integrating the triangular sections. Excluding coordinates above one by inclusion-exclusion gives~\eqref{eq:cdf}: each specified set of $j$ excluded coordinates translates the simplex bound from $r$ to $r-j$. Its derivative on the three unit intervals is
+\[
+ H'(r)=
+ \begin{cases}
+  r^2/2 & 0\le r\le1,\\
+  3/4-(r-3/2)^2 & 1\le r\le2,\\
+  (3-r)^2/2 & 2\le r\le3 .
+ \end{cases}
+\]
+The adjacent formulas agree at the breakpoints. In particular, $H$ is $3/4$-Lipschitz. For vertex coordinates $x,y$ and private coordinate $a$, the two corresponding oriented-edge ranks sum to
+\[
+ L(x,y,a)=H(1+x-y+a)+1-a \le H(1+x-y)+1-a/4.
+\]
+Consequently every optimizer sets each private coordinate equal to zero. We now control all stochastic choices at the vertex states.
+
+\begin{lemma}\label{lem:edge}
+Put $p(x,y)=x+y-2xy$. For any $x,y,a,b\in[0,1]$ the four ranks on one edge satisfy
+\begin{equation}\label{eq:envelope}
+ L(x,y,a)+L(y,x,b)\le \frac73+\frac{p(x,y)}2-\frac{a+b}4 .
+\end{equation}
+The left side equals $7/3+p(x,y)/2$ exactly when $a=b=0$ and $x,y\in\{0,1\}$.
+\end{lemma}
+\begin{proof}
+Set $t=|x-y|$. Applying the preceding guard bound twice, it suffices to evaluate
+\begin{align*}
+  2+H(1+t)+H(1-t)
+   &=2+\frac{(1+t)^3-3t^3+(1-t)^3}{6}\\
+   &=\frac73+t^2-\frac{t^3}2
+     =\frac73+\frac t2-\frac{t(1-t)^2}2 .
+\end{align*}
+For $x\le y$, the difference $p(x,y)-t$ is $2x(1-y)\ge0$; the other order is symmetric. Equality with the unpenalized bound requires both private coordinates to vanish, and in this order it requires $x(1-y)=0$ and $t(1-t)^2=0$. This forces $x,y$ to be Boolean. Conversely every such corner attains the stated equality with the private coordinates zero.
+\end{proof}
+
+\section{Exact optimization and approximation}
+
+Let $M$ be the maximum cut size of $G$. For $c:V\to\{0,1\}$ let $\cut(c)$ count the edges whose endpoints have different colors. For real vertex coordinates define
+\[
+   P(x)=\sum_{\{u,v\}\in E}p(x_u,x_v).
+\]
+This is the expected cut size under independent coloring with probabilities $x_u$. We use only the elementary fact that it is affine in each coordinate separately.
+
+\begin{theorem}\label{thm:identity}
+The optimal Borda score of the constructed instance is
+\begin{equation}\label{eq:opt}
+      \OPT_B=\frac{7m}3+\frac M2 .
+\end{equation}
+From any rational policy one can compute a cut $c$ in polynomial time with
+$B(x,z)\le 7m/3+\cut(c)/2$. Every maximizing policy has zero private coordinates and Boolean coordinates at every nonisolated vertex.
+\end{theorem}
+\begin{proof}
+Sum Lemma~\ref{lem:edge} over the edges to get $B(x,z)\le 7m/3+P(x)/2$. In any fixed vertex order, replace each vertex coordinate by an endpoint maximizing $P$ with the other coordinates fixed. The gain from choosing one instead of zero at vertex $i$ is $\sum_{j\sim i}(1-2x_j)$. Each step weakly increases $P$ by affinity. Thus $P(x)\le \cut(c)\le M$ for the final Boolean assignment $c$. Conversely, every cut with the private coordinates set to zero attains its corresponding bound, by the equality case of Lemma~\ref{lem:edge}. This proves~\eqref{eq:opt}. A maximizer must achieve equality in the sum of the edge bounds, so it must attain the unpenalized bound on every edge. Applying the same equality case proves the final assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For any integer $0\le t\le m$, the constructed instance has score at least $(14m+3t)/6$ for some policy if and only if $G$ has a cut of size at least $t$. This establishes NP-hardness by Simple Max Cut \cite{gjs}. A maximizing policy solves the search problem as well: one may first remove isolated vertices, in which case every maximizer is deterministic, and read its colors. Even without the rigidity conclusion, rounding any explicitly represented rational maximizing policy suffices. A requirement of Pareto optimality does not change the optimum here: the rank of each agent is strictly increasing throughout its own attainable return interval.
+
+The transition and reward tables have $2s^2$ and $8ms$ entries respectively, all in $\{0,1,1/s\}$. The threshold has $O(\log(m+1))$ bits. The inverse occupancy map multiplies entries by $s$, and rank evaluation at a rational policy uses only linear expressions and the constant-degree formula~\eqref{eq:cdf}. In summing ranks or neighbor coordinates, a common denominator may be taken as a product of the input denominators, with bit length bounded by the sum of their lengths up to fixed factors. Rounding replaces coordinates only by zero or one. These operations have polynomial bit cost.
+
+For approximation, setting every $x_i=1/2$ gives $P(x)=m/2$, so $M\ge m/2$ by rounding. Consequently $\OPT_B\le(31/6)M$. The cut $c$ extracted in Theorem~\ref{thm:identity} satisfies
+\[
+ M-\cut(c)\le2(\OPT_B-B(x,z)).
+\]
+A rational policy with relative loss at most $\varepsilon$ therefore gives a cut with relative loss at most $31\varepsilon/3$. A deterministic polynomial-time approximation scheme would yield one for Maximum Cut on cubic graphs, contradicting its APX-completeness \cite{ak} unless $\PP=\NP$.
+\end{proof}
+
+The threshold decision problem on this explicitly graph-encoded family is NP-complete: a cut is a certificate. We do not assert NP membership for arbitrary occupancy polytopes. Given a feasible rational policy with \emph{total} score loss $\OPT_B-B(x,z)<1/2$, rounding extracts a maximum cut: the integer cut loss is strictly below one. This is a guarantee for a returned policy, not for a two-sided estimate of the optimum. For the mean score the corresponding loss bound is $1/(8m)$.
+
+\section{Scope and checks}
+
+\paragraph{Which complexity question?}
+The proof concerns ordinary bit complexity of maximizing the score in~\eqref{eq:borda}, and uses only average rewards. It does not establish hardness relative to an oracle for exact volumes of arbitrary polytopes. Rather, all the rank evaluations needed on this family are elementary. This does not contradict constant-factor guarantees from quantile fairness \cite[Theorem~6]{aep}. Work replacing the reference distribution to study quantile fairness \cite{korkmaz} also has a different objective.
+
+\paragraph{Why the concavity condition does not apply.}
+The sufficient condition in \cite[\S6, p.~9]{aep} asks for an optimum at which every return is at least its density mode. At any optimum here, the two scaled edge returns on each edge are $1+(x_u-x_v)$ and $1-(x_u-x_v)$. At least one is at most $1$, below the unique mode $3/2$ of $H'$.
+
+\paragraph{Discount convention.}
+This point is separate from the reduction. With uniform initialization, the normalized discounted balance in \cite[Definition~7]{aep} also gives row sum $1/s$ for $0<\gamma<1$. Starting the discounted sum with $\gamma^1$ as printed in \cite[\S3.1]{aep}, rather than $\gamma^0$, scales both the tested returns and the corresponding occupancy domain by $\gamma$ if used consistently. The ranks are invariant under such a common positive rescaling. No discounted convention is needed for Theorem~\ref{thm:main}.
+
+\paragraph{Formal boundary.}
+The Lean development starts with the explicit cubic~\eqref{eq:cdf} and two-column nonnegative occupancy tables with common positive row sum. It proves the local inequality and equality conditions, rounding, the exact threshold equivalence \code{BordaCut.Network.rows\_threshold}, and the two bounds used for approximation transfer. The derivation of the continuous CDF from uniform intrinsic volume, the Markov balance calculation, bit complexity and the cited hardness results are outside the formalization. This is not an end-to-end Lean proof of NP-hardness.
+
+The exact scripts check~\eqref{eq:cdf} by independent integration of clipped square sections, evaluate binary reward tables, and compare scores with cuts over all nonempty simple graphs on two through five labeled vertices. These finite checks test the implementation and boundary cases, not the general proof.
+
+\paragraph{AI assistance.}
+AI tools assisted with the construction and proof, literature checks, writing, Lean formalization, Python tests and review. The checks above cover only their stated claims. This independent preprint has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{aep}
+P. A. Alamdari, S. Ebadian and A. D. Procaccia.
+\href{https://proceedings.neurips.cc/paper_files/paper/2024/file/7e670825a578392891ad40e93931b1e3-Paper-Conference.pdf\#page=8}{Policy Aggregation}.
+\emph{Advances in Neural Information Processing Systems} 37 (2024). See \S6, p.~8.
+
+\bibitem{gjs}
+M. R. Garey, D. S. Johnson and L. Stockmeyer.
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}{Some simplified NP-complete graph problems}.
+\emph{Theoretical Computer Science} 1 (1976), 237--267.
+
+\bibitem{ak}
+P. Alimonti and V. Kann.
+\href{https://doi.org/10.1016/S0304-3975(98)00158-3}{Some APX-completeness results for cubic graphs}.
+\emph{Theoretical Computer Science} 237 (2000), 123--134.
+
+\bibitem{korkmaz}
+E. Korkmaz.
+\href{https://proceedings.iclr.cc/paper_files/paper/2026/file/33ffc1a4a06e19865ac6cba04c753121-Paper-Conference.pdf}{Fair Reinforcement Learning for Just AI}.
+\emph{International Conference on Learning Representations}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+{
+  "all_four_vertex_binary": 24704,
+  "frozen_vertex_policies": 33804,
+  "full_ternary_grid": 27054,
+  "graphs": 1094,
+  "occupancy_checks": 1094,
+  "optimal_policies": 220,
+  "roundings": 55040
+}

@@ -1,0 +1,33 @@
+import Occupancy
+open BordaCut
+#print axioms low
+#print axioms middle
+#print axioms high
+#print axioms slope
+#print axioms arm_le
+#print axioms edge_gap
+#print axioms edge_envelope
+#print axioms endpoint_value
+#print axioms equality_forces_endpoints
+#print axioms Network.relaxation_bits
+#print axioms Network.affine
+#print axioms Network.improve
+#print axioms Network.round_set
+#print axioms Network.round
+#print axioms Network.half
+#print axioms Network.maximizing
+#print axioms Network.decompose
+#print axioms Network.score_le
+#print axioms Network.bits_score
+#print axioms Network.decode
+#print axioms Network.threshold
+#print axioms Network.maximum
+#print axioms Network.rigid
+#print axioms Network.transfer
+#print axioms Rows.box
+#print axioms Rows.opposite
+#print axioms Rows.roundtrip
+#print axioms Rows.combine_good
+#print axioms Rows.vote_eq
+#print axioms Network.rows_score
+#print axioms Network.rows_threshold

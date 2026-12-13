@@ -1,0 +1,23 @@
+{
+  "title": "The Complexity of Borda Policy Aggregation",
+  "description": "Independent preprint addressing the exact Borda maximization question in Alamdari, Ebadian and Procaccia, Policy Aggregation, NeurIPS 2024, section 6, page 8, footnote 5. In ordinary bit complexity the problem is NP-hard even for average rewards, two actions and uniform transitions. NP-completeness of the threshold problem is claimed only on the explicit graph-encoded family. The paper includes a reduction from Max Cut, Lean 4 verification of its algebraic core and finite exact Python checks. AI tools assisted with research, formalization, testing, writing and review. This is not an end-to-end formal proof or a NeurIPS publication.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "mit",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "keywords": [
+    "policy aggregation",
+    "Borda count",
+    "Markov decision processes",
+    "Max Cut",
+    "computational social choice",
+    "Lean 4"
+  ]
+}
