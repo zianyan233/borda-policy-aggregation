@@ -1,0 +1,24 @@
+{
+  "title": "The Complexity of Borda Policy Aggregation",
+  "status": "preprint",
+  "date": "2026-12-13",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "zenodoDoi": "10.5281/zenodo.25153933",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "MIT",
+  "problemSources": [
+    {
+      "label": "Alamdari–Ebadian–Procaccia, Policy Aggregation (NeurIPS 2024), §6 p. 8, footnote 5",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/7e670825a578392891ad40e93931b1e3-Paper-Conference.pdf#page=8"
+    }
+  ],
+  "verification": "Lean 4 checks the algebraic core, including the rank identities and cut threshold. Exact Python checks complement, but do not replace, the continuous-distribution and complexity arguments in the manuscript.",
+  "aiDisclosure": "Substantial AI assistance was used for proof development, drafting, formalization, and verification."
+}
